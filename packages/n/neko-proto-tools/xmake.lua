@@ -9,11 +9,13 @@ package("neko-proto-tools")
     add_versions("github:0.2.5", "fa48c165864f80ca7aa8b98c19713a24b5b08e894890b01b07073ff7f2f50643")
     add_versions("github:0.3.0", "95212db7f7ca82e589be7f8b5700791377044fd731a9da40c50707e819d7aac7")
     add_versions("github:0.3.1", "41dea10b14b8d5741ed5dbaaf88fc342487c6af0149069d7e23733782f8db821")
+    add_versions("github:0.4.1", "741c27301c42aac9834309e5ea5ea6b33ffceb324eaac23492136143cc71d33d")
 
     -- git 对应 commit
     add_versions("git:0.2.5", "2f21adc8edfc3ed51e6cccdb9625a85c1d2347a9")
     add_versions("git:0.3.0", "95b1ec1da2c0741460cbf12ae9199fef79009663")
     add_versions("git:0.3.1", "c062cadcc76476e754cc1d8ae1861d5a0afda20d")
+    add_versions("git:0.4.1", "e45ca4bd82ba9b7f07af2c86fa48c84fdc091f8c")
 
     -- 测试版本
     -- add_versions("git:0.3.0", "bea18bb8a5bbe2936170a62e3bae1acc98e6e73c")
@@ -24,7 +26,7 @@ package("neko-proto-tools")
     local configsOption = {
         enable_simdjson      = {description = "Enable simdjson support.",                            type = "boolean", default = true,  deps = {"simdjson"}},
         enable_rapidjson     = {description = "Enable rapidjson for json serializer support.",       type = "boolean", default = false, deps = {"rapidjson"}},
-        enable_communication = {description = "Enable communication module.",                        type = "boolean", default = true,  deps = {"ilias"}},
+        enable_communication = {description = "Enable communication module.",                        type = "boolean", default = false,  deps = {"ilias"}},
         enable_fmt           = {description = "Enable fmt support for logging.",                     type = "boolean", default = false, deps = {"fmt"}},
         enable_spdlog        = {description = "Enable spdlog support for logging.",                  type = "boolean", default = false, deps = {"spdlog"}},
         enable_jsonrpc       = {description = "Enable jsonrpc module.",                              type = "boolean", default = true,  deps = {"ilias"}},
@@ -41,6 +43,13 @@ package("neko-proto-tools")
         enable_libfyaml     = {description = "Enable libyaml support for yaml serializer support.", type = "boolean", default = false, deps = {"libfyaml"}, minver = "0.3.1"},
         enable_tomlplusplus = {description = "Enable toml++ support for toml serializer support.",    type = "boolean", default = false, deps = {"toml++"},   minver = "0.3.1"},
 
+        -- >= 0.4.1 有效；dev 也有效
+        reflection_backend = {description = "Reflection backend to use.", type = "string", default = "automatic", values = {"automatic", "legacy", "native"}, minver = "0.4.1"},
+        enable_modules     = {description = "Enable modules support.", type = "boolean", default = false, minver = "0.4.1"},
+        enable_yyjson      = {description = "Enable yyjson support for json serializer support.", type = "boolean", default = true, deps = {"yyjson"}, minver = "0.4.1"},
+        enable_yamlcpp     = {description = "Enable yaml-cpp support for yaml serializer support.", type = "boolean", default = false, deps = {"yaml-cpp"}, minver = "0.4.1"},
+        enable_rpc_trace   = {description = "Enable rpc tracing support.", type = "boolean", default = false, minver = "0.4.1"},
+        expansion_statements = {description = "Enable expansion statements support.", type = "boolean", default = false, minver = "0.4.1"},
     }
 
     local function is_devver(package)
